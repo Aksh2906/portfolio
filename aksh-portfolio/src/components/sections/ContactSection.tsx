@@ -1,41 +1,35 @@
-// ContactSection — server component, hover handled by .contact-link-row CSS class
-import { PERSONAL } from '@/lib/data'
-
-const LINKS = [
-  { label: 'email',    value: PERSONAL.email,             href: `mailto:${PERSONAL.email}` },
-  { label: 'github',   value: 'github.com/Aksh2906',      href: PERSONAL.github },
-  { label: 'linkedin', value: 'aksh-aggarwal-gd',         href: PERSONAL.linkedin },
-  { label: 'itch.io',  value: 'akshaggarwal.itch.io',     href: PERSONAL.itchio },
-]
-
+import { PERSONAL } from "@/lib/data";
+import SectionHeading from "@/components/ui/SectionHeading";
 export default function ContactSection() {
   return (
-    <section id="contact" className="section-pad">
-      <div className="max-w-content mx-auto px-6">
-        <p className="section-label" style={{ ['--label-color' as string]: 'var(--pink)' }}>
-          Contact
-        </p>
-        <div className="flex flex-col gap-2 max-w-sm">
-          {LINKS.map(link => (
-            // .contact-link-row handles hover entirely in CSS
-            <a
-              key={link.label}
-              href={link.href}
-              target={link.href.startsWith('http') ? '_blank' : undefined}
-              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="contact-link-row"
-            >
-              <span className="font-mono text-[12px]" style={{ color: 'var(--muted)' }}>
-                {link.label}
-              </span>
-              <span className="text-[13px]" style={{ color: 'var(--blue)' }}>
-                {link.value}{' '}
-                <span style={{ color: 'var(--dim)' }}>↗</span>
-              </span>
-            </a>
-          ))}
-        </div>
+    <section id="contact" className="section contact-section">
+      <SectionHeading
+        number="06"
+        command="./contact.sh"
+        title="Let’s build something."
+      />
+      <p>
+        Have an interesting problem, a project idea, or a game worth making?
+        <br className="desktop-break" /> I’d like to hear about it.
+      </p>
+      <a href={`mailto:${PERSONAL.email}`} className="email-link">
+        {PERSONAL.email}
+        <span>↗</span>
+      </a>
+      <div className="contact-socials">
+        <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+        <a href={PERSONAL.linkedin} target="_blank" rel="noopener noreferrer">
+          LinkedIn ↗
+        </a>
+        <a href={PERSONAL.itchio} target="_blank" rel="noopener noreferrer">
+          itch.io ↗
+        </a>
+        <a href={PERSONAL.resume} download="Aksh_Aggarwal_Resume.pdf">
+          Download résumé ↓
+        </a>
       </div>
     </section>
-  )
+  );
 }

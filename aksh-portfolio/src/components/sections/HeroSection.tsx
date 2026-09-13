@@ -1,85 +1,94 @@
-// Hero — name, colored role chips, tagline, link buttons
-import { PERSONAL } from '@/lib/data'
-
+import { PERSONAL } from "@/lib/data";
+import Terminal from "@/components/ui/Terminal";
 export default function HeroSection() {
   return (
-    <section id="hero" className="section-pad" style={{ paddingTop: '92px', paddingBottom: '72px' }}>
-      <div className="max-w-content mx-auto px-6">
-
-        {/* Eyebrow */}
-        <p
-          className="font-mono text-[12px] font-medium tracking-[0.1em] uppercase mb-3"
-          style={{ color: 'var(--blue)' }}
-        >
-          hi, I&apos;m
-        </p>
-
-        {/* Name */}
-        <h1
-          className="font-mono font-semibold leading-none tracking-tight mb-4"
-          style={{
-            fontSize: 'clamp(28px, 5vw, 40px)',
-            letterSpacing: '-0.02em',
-            color: 'var(--text-head)',
-          }}
-        >
-          {PERSONAL.name}
-        </h1>
-
-        {/* Role chips */}
-        <div className="flex flex-wrap gap-2 mb-5">
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[12px] font-medium"
-            style={{
-              background: 'var(--purple-bg)',
-              border: '1px solid var(--purple-border)',
-              color: 'var(--purple)',
-            }}
-          >
-            🎮 Game Developer
-          </span>
-          <span
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[12px] font-medium"
-            style={{
-              background: 'var(--green-bg)',
-              border: '1px solid var(--green-border)',
-              color: 'var(--green)',
-            }}
-          >
-            🧠 ML Enthusiast
-          </span>
+    <section id="about" className="hero">
+      <div className="hero-topline">
+        <span>
+          <span className="status-dot" /> HELLO, WORLD.
+        </span>
+        <span>PORTFOLIO / 2026</span>
+      </div>
+      <div className="hero-grid">
+        <div>
+          <p className="command-label">
+            <span className="accent">~ $</span> whoami
+          </p>
+          <h1>
+            Aksh
+            <br />
+            <span>Aggarwal.</span>
+            <span className="cursor" aria-hidden="true">
+              _
+            </span>
+          </h1>
+          <p className="hero-role">Computer Engineering @ DTU</p>
+          <p className="hero-description">{PERSONAL.tagline}</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">
+              Explore my work <span>↘</span>
+            </a>
+            <a
+              className="button-text"
+              href={PERSONAL.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View résumé <span>↗</span>
+            </a>
+          </div>
         </div>
-
-        {/* Tagline */}
-        <p
-          className="text-[16px] leading-[1.65] max-w-[460px] mb-9"
-          style={{ color: 'var(--text)' }}
-        >
-          {PERSONAL.tagline}
-        </p>
-
-        {/* Buttons */}
-        <div className="flex flex-wrap gap-2">
-          <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer" className="btn-blue">
-            ↗ GitHub
-          </a>
-          <a href={PERSONAL.linkedin} target="_blank" rel="noopener noreferrer" className="btn-purple">
-            ↗ LinkedIn
-          </a>
-          <a href={PERSONAL.itchio} target="_blank" rel="noopener noreferrer" className="btn-base">
-            ↗ Itch.io
-          </a>
-          <a href="#projects" className="btn-base">Projects</a>
-          <a
-            href={PERSONAL.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-base"
-          >
-            Resume ↓
-          </a>
+        <div className="profile-terminal">
+          <div className="window-bar">
+            <span className="window-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span>aksh.yml</span>
+            <span>UTF-8</span>
+          </div>
+          <div className="profile-code">
+            <p>
+              <span className="line-no">01</span>
+              <span className="code-comment"># a little context</span>
+            </p>
+            <p>
+              <span className="line-no">02</span>
+              <span className="accent">name:</span> Aksh Aggarwal
+            </p>
+            <p>
+              <span className="line-no">03</span>
+              <span className="accent">based_in:</span> New Delhi
+            </p>
+            <p>
+              <span className="line-no">04</span>
+              <span className="accent">focus:</span>
+            </p>
+            <p>
+              <span className="line-no">05</span> - machine learning
+            </p>
+            <p>
+              <span className="line-no">06</span> - computer vision
+            </p>
+            <p>
+              <span className="line-no">07</span> - interactive systems
+            </p>
+            <p>
+              <span className="line-no">08</span>
+              <span className="accent">education:</span> DTU ’29
+            </p>
+            <p>
+              <span className="line-no">09</span>
+              <span className="accent">approach:</span> learn by building
+            </p>
+          </div>
+          <div className="profile-bottom">
+            <span className="status-dot" /> curious by default<span>↵</span>
+          </div>
         </div>
       </div>
+      <Terminal />
     </section>
-  )
+  );
 }

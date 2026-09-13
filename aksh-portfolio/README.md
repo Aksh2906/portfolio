@@ -1,66 +1,36 @@
-# aksh-portfolio
+# Aksh Aggarwal — portfolio
 
-Personal portfolio for Aksh Aggarwal — Game Developer & ML Enthusiast.
+A terminal-inspired portfolio for a Computer Engineering student at DTU, focused on machine learning, computer vision, and interactive systems.
 
-## Stack
+## Develop
 
-- Next.js 14 (App Router)
-- TypeScript
-- Tailwind CSS
-- IBM Plex Mono + IBM Plex Sans
+Run these commands from `aksh-portfolio/`:
 
-## Getting started
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open http://localhost:3000. To verify a change:
 
-## Updating content
-
-All portfolio content lives in `src/lib/data.ts`. Edit that file to change:
-
-- Personal details (name, email, links)
-- Skills and groups
-- Projects
-- Achievements
-
-### Adding your resume link
-
-In `src/lib/data.ts`, find the `resume` field in `PERSONAL` and replace `'#'` with your Google Drive sharing link:
-
-```ts
-// TODO: Replace with Google Drive resume link when available
-resume: 'https://drive.google.com/file/d/YOUR_FILE_ID/view',
+```sh
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-## Project structure
+## Content and résumé
 
-```
-src/
-├── app/
-│   ├── layout.tsx       # Root layout + metadata
-│   ├── page.tsx         # Page assembly
-│   └── globals.css      # Tailwind + global styles + button classes
-├── components/
-│   ├── layout/
-│   │   ├── Navbar.tsx
-│   │   └── Footer.tsx
-│   ├── sections/
-│   │   ├── HeroSection.tsx
-│   │   ├── AboutSection.tsx
-│   │   ├── SkillsSection.tsx
-│   │   ├── ProjectsSection.tsx
-│   │   ├── AchievementsSection.tsx
-│   │   └── ContactSection.tsx
-│   └── ui/
-│       └── ProjectCard.tsx
-└── lib/
-    └── data.ts          ← edit this to update content
-```
+`src/lib/data.ts` holds personal links, selected projects, experience, skills, education, awards, and memberships. The introduction is in `HeroSection.tsx` and `AboutSection.tsx`.
 
-## Deployment
+`public/resume.pdf` is the résumé served by every website résumé link. Replace it when the résumé changes, and keep the root source copy (`Aksh Aggarwal resume.pdf`) in sync. The September 2026 update uses the supplied Aksh_Aggarwal_Resume.pdf and its embedded project, LinkedIn, and certification URLs.
 
-Works out of the box with Vercel. Just connect the repo and deploy.
+## Vercel
+
+The existing public URL is https://aksh-aggarwal.vercel.app/ and the Git remote is `Aksh2906/portfolio`. The app is inside `aksh-portfolio`, so the existing Vercel project should use that as its Root Directory, with the Next.js framework preset.
+
+If Vercel is connected to this repository and `main` is its production branch, pushing changes to `main` triggers a production build and updates the existing URL. No new project or domain is needed. Local changes alone do not update the deployed site. For a CLI-only deployment, deploy again from the application directory to the existing Vercel project.
+
+The repository does not contain Vercel project linkage, so verify Git integration and the production branch in the existing project's Vercel settings if a push does not trigger a build.
+
+See `PROJECT_GUIDE.md` for the component structure and terminal behavior.

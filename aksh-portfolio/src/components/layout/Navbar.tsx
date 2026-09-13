@@ -1,55 +1,92 @@
-'use client'
-
-// Navbar — 'use client' required only for ThemeToggle import
-import { PERSONAL } from '@/lib/data'
-import ThemeToggle from '@/components/ui/ThemeToggle'
-
-const NAV_ITEMS = [
-  { href: '#about',        label: 'About' },
-  { href: '#academics',    label: 'Academics' },
-  { href: '#skills',       label: 'Skills' },
-  { href: '#projects',     label: 'Projects' },
-  { href: '#achievements', label: 'Achievements' },
-  { href: '#contact',      label: 'Contact' },
-]
-
+"use client";
+import { useEffect, useState } from "react";
+import { NAV_ITEMS, PERSONAL } from "@/lib/data";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 export default function Navbar() {
+  const [active, setActive] = useState("about");
+  useEffect(() => {
+    let frame = 0;
+    function updateActiveSection() {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      const current = NAV_ITEMS.filter((item) => {
+        const el = document.getElementById(item.id);
+        return (
+          el &&
+          el.getBoundingClientRect().top <=
+            Math.max(160, window.innerHeight * 0.25)
+        );
+      }).pop();
+      setActive(atBottom ? "contact" : (current?.id ?? "about"));
+    }
+    function onScroll() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateActiveSection);
+    }
+    updateActiveSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
   return (
-    <nav
-      className="sticky top-0 z-50 flex items-center justify-between px-[5%] h-14"
-      style={{
-        background: 'var(--nav-bg)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid var(--border)',
-        transition: 'background 0.2s, border-color 0.2s',
-      }}
-    >
-      {/* Name + colored dot */}
-      <span
-        className="font-mono text-sm font-semibold flex items-center gap-1.5"
-        style={{ color: 'var(--text-head)' }}
-      >
-        {PERSONAL.name}
-        <span
-          className="w-[7px] h-[7px] rounded-full flex-shrink-0"
-          style={{ background: 'var(--blue)' }}
-        />
-      </span>
-
-      {/* Links + toggle */}
-      <div className="flex items-center gap-6">
-        <ul className="hidden sm:flex items-center gap-6 list-none">
-          {NAV_ITEMS.map(item => (
-            <li key={item.href}>
-              {/* nav-link class handles hover via CSS — no JS handler needed */}
-              <a href={item.href} className="nav-link">
-                {item.label}
-              </a>
-            </li>
+    <>
+      <header className="topbar">
+        <a href="#about" className="brand" aria-label="Aksh Aggarwal home">
+          <span className="brand-icon">&gt;_</span> aksh
+          <span className="muted">@portfolio</span>
+        </a>
+        <div className="topbar-right">
+          <span className="topbar-note">a work in progress, always.</span>
+          <ThemeToggle />
+          <a
+            className="nav-resume"
+            href={PERSONAL.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            résumé <span>↗</span>
+          </a>
+        </div>
+      </header>
+      <aside className="sidebar">
+        <div className="explorer-label">
+          EXPLORER <span>−</span>
+        </div>
+        <div className="directory">
+          <span className="accent">⌄</span> portfolio
+        </div>
+        <nav aria-label="Main navigation">
+          {NAV_ITEMS.map((item, i) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`file-link ${active === item.id ? "active" : ""}`}
+              aria-current={active === item.id ? "location" : undefined}
+            >
+              <span className="file-index">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {item.file}
+              <span className="file-indicator">·</span>
+            </a>
           ))}
-        </ul>
-        <ThemeToggle />
-      </div>
-    </nav>
-  )
+        </nav>
+        <div className="sidebar-bottom">
+          <span className="status-dot" /> New Delhi, India
+          <p>28.61° N / 77.21° E</p>
+          <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+          <a href={PERSONAL.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+        </div>
+      </aside>
+    </>
+  );
 }

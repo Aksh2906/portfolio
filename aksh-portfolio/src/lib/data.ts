@@ -1,151 +1,160 @@
-// ─── Portfolio content ───────────────────────────────────────────────────────
-// Edit this file to update any content shown on the site.
-
+// Resume-backed content. Keep project claims and links in sync with public/resume.pdf.
 export const PERSONAL = {
-  name: 'Aksh Aggarwal',
-  role: 'Game Developer · ML Enthusiast',
-  tagline: 'Game developer exploring AI, computer vision, and interactive systems.',
-  email: 'akshaggarwal2909@gmail.com',
-  github: 'https://github.com/Aksh2906',
-  linkedin: 'https://www.linkedin.com/in/aksh-aggarwal-gd/',
-  itchio: 'https://akshaggarwal.itch.io/',
-  resume: '/resume.pdf',
-}
-
-export const SKILLS: { group: string; items: string[] }[] = [
-  {
-    group: 'Game Dev',
-    items: ['Unity', 'C#', 'Game mechanics', 'Player movement', 'Multiplayer', 'Photon PUN'],
-  },
-  {
-    group: 'Machine Learning',
-    items: ['Python', 'PyTorch', 'CNN', 'ANN'],
-  },
-  {
-    group: 'Computer Vision',
-    items: ['MediaPipe', 'Computer vision'],
-  },
-  {
-    group: 'Tools',
-    items: ['Git', 'VS Code', 'Unity Editor'],
-  }, 
-]
-
+  name: "Aksh Aggarwal",
+  role: "Computer Engineering student · ML developer",
+  tagline:
+    "I build systems that understand language, sound, and the world on the other side of a camera.",
+  email: "akshaggarwal2909@gmail.com",
+  github: "https://github.com/Aksh2906",
+  linkedin: "https://www.linkedin.com/in/aksh-aggarwal-3b514b212/",
+  itchio: "https://akshaggarwal.itch.io/",
+  resume: "/resume.pdf",
+};
+export const NAV_ITEMS = [
+  { id: "about", label: "about", file: "README.md" },
+  { id: "projects", label: "projects", file: "projects/" },
+  { id: "experience", label: "experience", file: "experience.log" },
+  { id: "skills", label: "stack", file: "stack.json" },
+  { id: "academics", label: "education", file: "education.md" },
+  { id: "achievements", label: "recognition", file: "highlights.md" },
+  { id: "contact", label: "contact", file: "contact.sh" },
+];
 export interface Project {
-  title: string
-  description: string
-  whatIDid: string
-  tech: string[]
-  link?: string
-  linkLabel?: string
+  title: string;
+  category: string;
+  description: string;
+  whatIDid: string;
+  metric: string;
+  metricLabel: string;
+  tech: string[];
+  link: string;
+  diagram: "retrieval" | "audio" | "gesture" | "parking";
 }
-
 export const PROJECTS: Project[] = [
   {
-    title: 'Protocol Override',
-    description:
-      'A fast-paced game made for the Starcade Game Jam by Cosmology Club × Joystix DTU. It ended up winning the competition.',
-    whatIDid: 'Focused on gameplay mechanics and rapid prototyping within the jam\'s time constraints.',
-    tech: ['Unity', 'C#'],
-    link: 'https://akshaggarwal.itch.io/protocol-override',
-    linkLabel: 'itch.io',
-  },
-  {
-    title: 'Remnant Reboot',
-    description: 'A shooting game built during the BYOG Game Jam.',
+    title: "Richard Feynman Digital Twin",
+    category: "LANGUAGE / RETRIEVAL",
+    description: "A conversational digital twin grounded in source material.",
     whatIDid:
-      'My main contribution was implementing the player movement system and designing how the player interacts with the environment and obstacles.',
-    tech: ['Unity', 'C#'],
-    link: 'https://satvikkgupta.itch.io/remnant-reboot',
-    linkLabel: 'itch.io',
+      "Built hybrid retrieval with semantic search, MMR, and cross-encoder re-ranking. Persistent memory and multi-LLM fallback support the conversation; source grounding helps reduce hallucination.",
+    metric: "2,700+",
+    metricLabel: "source chunks",
+    tech: ["RAG", "LangChain", "Gemini", "ChromaDB"],
+    link: "https://github.com/Aksh2906/Digital-Twin",
+    diagram: "retrieval",
   },
   {
-    title: 'Multiplayer Monopoly',
-    description: 'A 3D multiplayer Monopoly-style board game in Unity.',
+    title: "Speech Separator",
+    category: "AUDIO / DEEP LEARNING",
+    description: "Picking individual voices out of a crowded conversation.",
     whatIDid:
-      'Built turn management, dice mechanics, property buying, rent systems, and synchronized multiplayer gameplay using Photon PUN.',
-    tech: ['Unity', 'C#', 'Photon PUN'],
+      "Fed STFT features into a Mamba architecture, using a single decoder with speaker tags to separate mixed voices. Trained with OR-PIT loss for the cocktail party problem.",
+    metric: "6.8",
+    metricLabel: "SI-SDR score",
+    tech: ["PyTorch", "SPMamba", "SOT", "STFT"],
+    link: "https://github.com/Garv-S07/SoundSeparation",
+    diagram: "audio",
   },
   {
-    title: 'CricTwin',
-    description:
-      'A cricket simulation where a batsman can practice against real-time ball simulations of live matches.',
+    title: "Gesture Sense",
+    category: "VISION / INTERACTION",
+    description: "Turning hand movements into a real-time interface.",
     whatIDid:
-      'The player swings their phone like a bat using the gyroscope — phone orientation maps to bat movement and interacts with the ball trajectory.',
-    tech: ['Unity', 'Mobile sensors', 'Gyroscope'],
+      "Used MediaPipe to track hand landmarks and OpenCV to preprocess frames. Trained an ANN on landmark coordinates to classify gestures with 93% accuracy.",
+    metric: "93%",
+    metricLabel: "classification accuracy",
+    tech: ["MediaPipe", "OpenCV", "ANN", "Python"],
+    link: "https://github.com/Aksh2906/desktop-project/tree/main/desktop-project",
+    diagram: "gesture",
   },
   {
-    title: 'Gesture Recognition — ANN + MediaPipe',
-    description:
-      'A gesture recognition system that combines MediaPipe hand tracking with an ANN classifier.',
-    whatIDid: 'The system recognizes hand gestures from a webcam feed and maps them to system commands.',
-    tech: ['Python', 'MediaPipe', 'ANN'],
-  },
-  {
-    title: 'Drone Control via CNN',
-    description: 'A computer vision system that controls a drone using visual gesture inputs.',
+    title: "Smart Parking System",
+    category: "VISION / AUTOMATION",
+    description: "Vehicle entry, exit, and charging from camera footage.",
     whatIDid:
-      'A CNN model recognizes gestures or visual cues from a camera and translates them into drone control commands.',
-    tech: ['Python', 'CNN', 'Computer vision'],
+      "Used YOLO to detect vehicles and tracked bounding boxes across a threshold line to record entry and exit. Tested on real-world footage while reducing detection noise.",
+    metric: "YOLO",
+    metricLabel: "vehicle detection",
+    tech: ["YOLO", "OpenCV", "Computer Vision"],
+    link: "https://github.com/uday-raj-malik/Smart-Parking-System",
+    diagram: "parking",
+  },
+];
+export const EXPERIENCE = {
+  role: "Machine Learning Intern",
+  company: "Reagvis Lab",
+  date: "Jun — Jul 2026",
+  points: [
+    "Engineered an end-to-end CLI pipeline with InsightFace for face swapping and randomized text synthesis, preserving font style and layout across generated outputs.",
+    "Designed reversible transformations to reconstruct original images from pipeline outputs, supporting privacy and re-identification research.",
+  ],
+  tech: ["Python", "InsightFace", "Computer Vision", "CLI"],
+};
+export const SKILLS = [
+  { group: "Languages", items: ["Python", "C++", "C"] },
+  {
+    group: "Machine learning",
+    items: ["PyTorch", "Deep Learning", "ANN", "CNN", "SPMamba"],
   },
   {
-    title: 'DoJu',
-    description: 'A small arcade game inspired by Doodle Jump. Built as a practice project.',
-    whatIDid: 'Explored procedural platform spawning, simple physics, and endless gameplay loop design.',
-    tech: ['Unity', 'C#'],
+    group: "Language & retrieval",
+    items: ["NLP", "RAG", "LangChain", "Gemini", "ChromaDB"],
   },
-]
-
-export interface AcademicStat {
-  label: string
-  value: string
-  sub?: string
-}
-
-export const ACADEMICS = {
-  institution: 'Delhi Technological University',
-  degree: 'B.Tech, Computer Science & Engineering',
-  cgpa: '8.4',
-  cgpaSub: 'after Semester 1',
-  stats: [
-    { label: 'JEE Advanced', value: 'AIR 7581' },
-    { label: 'JEE Mains', value: 'AIR 6762' },
-    { label: 'Class 12 Boards', value: '93.8%' },
-    { label: 'Class 10 Boards', value: '93.5%' },
-  ] as AcademicStat[],
-}
-
-export interface Achievement {
-  title: string
-  event: string
-  description: string
-  accent?: 'orange' | 'green'
-}
-
-export const ACHIEVEMENTS: Achievement[] = [
+  { group: "Vision", items: ["OpenCV", "MediaPipe", "YOLO", "InsightFace"] },
+  { group: "Interactive systems", items: ["Game Development", "Unity", "C#"] },
+];
+export const CERTIFICATIONS = [
   {
-    title: 'Starcade Game Jam — Winner',
-    event: 'Cosmology Club × Joystix DTU',
-    description: 'Won with Protocol Override, a fast-paced game built under jam conditions.',
-    accent: 'green',
+    title: "Machine Learning Specialisation",
+    href: "https://coursera.org/share/7244ce1bff77890a042927378e963f02",
   },
   {
-    title: 'HACK4DELHI — Finalist',
-    event: 'HACK4DELHI',
-    description: 'Finalist with a project for implementing smart parking system.',
-    accent: 'orange',
+    title: "Deep Learning Specialisation",
+    href: "https://coursera.org/share/4cb137dace3f54b96026bf88146c4650",
+  },
+];
+export const EDUCATION = [
+  {
+    institution: "Delhi Technological University",
+    degree: "B.Tech · Computer Engineering",
+    date: "2025 — 2029",
+    result: "8.55",
+    unit: "CGPA",
   },
   {
-    title: 'WIEgnite 3.0 — Finalist',
-    event: 'WIEgnite 3.0,IGDTUW',
-    description: 'Finalist with project CricTwin.',
-    accent: 'orange',
+    institution: "Ramjas School, Pusa Road",
+    degree: "CBSE · Class XII",
+    date: "2025",
+    result: "93.8%",
+    unit: "score",
   },
   {
-    title: 'HeistGPT — Winner',
-    event: 'INVICTUS 2026, DTU',
-    description: 'Won with HeistGPT, a project for implementing image segmentation.',
-    accent: 'green',
+    institution: "Ramjas School, Pusa Road",
+    degree: "CBSE · Class X",
+    date: "2023",
+    result: "93.5%",
+    unit: "score",
   },
-
-]
+];
+export const ACHIEVEMENTS = [
+  {
+    result: "03",
+    label: "THIRD PLACE",
+    title: "Invictus ’26 · Heist-GPT",
+    detail: "DTU · Image segmentation model",
+  },
+  {
+    result: "01",
+    label: "FIRST PLACE",
+    title: "Starcade Game Jam",
+    detail: "DTU · Protocol Override, built in one week",
+    href: "https://akshaggarwal.itch.io/protocol-override",
+  },
+];
+export const MEMBERSHIPS = [
+  {
+    name: "Artificial Intelligence and Machine Learning Society (AIMS)",
+    role: "Member · DTU",
+  },
+  { name: "JOYSTIX", role: "Member · DTU" },
+];
