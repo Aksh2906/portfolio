@@ -39,7 +39,7 @@ export default function AchievementsSection() {
         </span>
       </div>
       <div className="community">
-        <span className="code-comment">{"// good company"}</span>
+        <span className="code-comment">{"// campus roles"}</span>
         {MEMBERSHIPS.map((m) => (
           <div className="community-row" key={m.name}>
             <div>

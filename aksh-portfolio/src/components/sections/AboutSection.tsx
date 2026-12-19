@@ -3,11 +3,10 @@ export default function AboutSection() {
     <div className="about-note">
       <span className="code-comment">{"// README"}</span>
       <p>
-        I’m a Computer Engineering student at DTU. I like taking an idea all the
-        way to something I can run: a voice separator, a source-grounded
-        conversation, or a game built against the clock. Most of my learning
-        happens somewhere between the first prototype and figuring out why it
-        broke.
+        I study Computer Engineering at DTU and co-head AIMS, our AI and machine
+        learning society. Most of my time goes into ML these days, but I still
+        make games. We built Protocol Override in a week for DTU’s Starcade Game
+        Jam and took first place.
       </p>
     </div>
   );

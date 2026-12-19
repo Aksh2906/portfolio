@@ -1,9 +1,8 @@
 // Resume-backed content. Keep project claims and links in sync with public/resume.pdf.
 export const PERSONAL = {
   name: "Aksh Aggarwal",
-  role: "Computer Engineering student · ML developer",
   tagline:
-    "I build systems that understand language, sound, and the world on the other side of a camera.",
+    "I’m studying how tissue images and gene expression data can help predict cancer outcomes.",
   email: "akshaggarwal2909@gmail.com",
   github: "https://github.com/Aksh2906",
   linkedin: "https://www.linkedin.com/in/aksh-aggarwal-3b514b212/",
@@ -80,16 +79,34 @@ export const PROJECTS: Project[] = [
     diagram: "parking",
   },
 ];
-export const EXPERIENCE = {
-  role: "Machine Learning Intern",
-  company: "Reagvis Lab",
-  date: "Jun — Jul 2026",
+export const CURRENT_ROLE = {
+  role: "Research Intern",
+  company: "Vision and Interpretability Lab",
+  date: "Nov 2026 — Present",
   points: [
-    "Engineered an end-to-end CLI pipeline with InsightFace for face swapping and randomized text synthesis, preserving font style and layout across generated outputs.",
-    "Designed reversible transformations to reconstruct original images from pipeline outputs, supporting privacy and re-identification research.",
+    "I’m studying how to predict cancer survival when tissue images and gene expression profiles disagree. I’m testing whether an attention model can use uncertainty to decide how much weight to give each source.",
+    "I evaluate the model on data from hospitals left out of training and remove one component at a time to see what each contributes.",
   ],
-  tech: ["Python", "InsightFace", "Computer Vision", "CLI"],
+  tech: [
+    "Multimodal learning",
+    "Histopathology",
+    "Attention",
+    "Survival analysis",
+  ],
 };
+export const EXPERIENCE = [
+  CURRENT_ROLE,
+  {
+    role: "Machine Learning Intern",
+    company: "Reagvis Lab",
+    date: "Jun — Jul 2026",
+    points: [
+      "Our team built a command-line tool to swap faces with InsightFace and randomize text while keeping the original fonts and layout.",
+      "I designed a way to reconstruct the original images from the tool’s output for privacy and re-identification research.",
+    ],
+    tech: ["Python", "InsightFace", "Computer Vision", "CLI"],
+  },
+];
 export const SKILLS = [
   { group: "Languages", items: ["Python", "C++", "C"] },
   {
@@ -154,7 +171,7 @@ export const ACHIEVEMENTS = [
 export const MEMBERSHIPS = [
   {
     name: "Artificial Intelligence and Machine Learning Society (AIMS)",
-    role: "Member · DTU",
+    role: "Co-Head · DTU",
   },
   { name: "JOYSTIX", role: "Member · DTU" },
 ];

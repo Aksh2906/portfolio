@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
+import { CURRENT_ROLE } from "@/lib/data";
 import "./globals.css";
+const description = `Aksh Aggarwal is a ${CURRENT_ROLE.role} at the ${CURRENT_ROLE.company} and a Computer Engineering student at DTU. Explore his research and projects.`;
 export const metadata: Metadata = {
   metadataBase: new URL("https://aksh-aggarwal.vercel.app"),
   icons: { icon: "/icon.svg" },
   title: "Aksh Aggarwal | Machine Learning & Computer Vision",
-  description:
-    "Computer Engineering student at DTU building with machine learning, computer vision, and interactive systems. Explore projects, experience, and résumé.",
+  description,
   openGraph: {
     title: "Aksh Aggarwal",
-    description:
-      "Machine learning, computer vision, and a curiosity for building things.",
+    description,
     type: "website",
   },
 };

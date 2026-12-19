@@ -1,4 +1,4 @@
-import { PERSONAL } from "@/lib/data";
+import { CURRENT_ROLE, PERSONAL } from "@/lib/data";
 import Terminal from "@/components/ui/Terminal";
 export default function HeroSection() {
   return (
@@ -22,7 +22,12 @@ export default function HeroSection() {
               _
             </span>
           </h1>
-          <p className="hero-role">Computer Engineering @ DTU</p>
+          <p className="hero-role">
+            <a href="#experience">
+              {CURRENT_ROLE.role} @ {CURRENT_ROLE.company}{" "}
+              <span className="accent">↘</span>
+            </a>
+          </p>
           <p className="hero-description">{PERSONAL.tagline}</p>
           <div className="hero-actions">
             <a className="button-primary" href="#projects">
@@ -66,7 +71,7 @@ export default function HeroSection() {
               <span className="accent">focus:</span>
             </p>
             <p>
-              <span className="line-no">05</span> - machine learning
+              <span className="line-no">05</span> - multimodal learning
             </p>
             <p>
               <span className="line-no">06</span> - computer vision
