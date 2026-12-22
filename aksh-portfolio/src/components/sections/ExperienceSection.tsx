@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CURRENT_ROLE, EXPERIENCE } from "@/lib/data";
 import SectionHeading from "@/components/ui/SectionHeading";
 export default function ExperienceSection() {
@@ -31,6 +32,27 @@ export default function ExperienceSection() {
                 <span key={t}>{t}</span>
               ))}
             </div>
+            {"certificate" in job && job.certificate && (
+              <a
+                className="internship-certificate"
+                href={job.certificate.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Image
+                  src={job.certificate.preview}
+                  alt=""
+                  width={360}
+                  height={255}
+                  unoptimized
+                />
+                <span>
+                  <strong>Internship completion certificate</strong>
+                  <span>Issued {job.certificate.issued}</span>
+                  <span className="accent">View PDF ↗</span>
+                </span>
+              </a>
+            )}
           </div>
         </article>
       ))}

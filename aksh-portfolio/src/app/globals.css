@@ -745,6 +745,39 @@ h2 {
   color: var(--accent);
   content: "› ";
 }
+.internship-certificate {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 20px);
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 12px 18px 12px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+}
+.internship-certificate:hover,
+.internship-certificate:focus-visible {
+  border-color: var(--accent);
+}
+.internship-certificate img {
+  width: clamp(80px, 22vw, 112px);
+  height: auto;
+  flex: none;
+  border-radius: 2px;
+}
+.internship-certificate > span {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+}
+.internship-certificate strong {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 12px;
+}
 .skill-table {
   border-top: 1px solid var(--border);
 }

@@ -97,11 +97,16 @@ export const CURRENT_ROLE = {
 export const EXPERIENCE = [
   CURRENT_ROLE,
   {
-    role: "Machine Learning Intern",
-    company: "Reagvis Lab",
+    role: "AI/ML Engineer Intern",
+    company: "Reagvis Labs Pvt. Ltd.",
     date: "Jun — Jul 2026",
+    certificate: {
+      pdf: "/reagvis-internship-certificate.pdf",
+      preview: "/reagvis-internship-certificate.png",
+      issued: "2 August 2026",
+    },
     points: [
-      "Our team built a command-line tool to swap faces with InsightFace and randomize text while keeping the original fonts and layout.",
+      "I built the command-line pipeline and face-swap feature for MirrorMind, a synthetic image dataset project. The pipeline uses InsightFace to swap faces and replaces text while preserving the original fonts and layout.",
       "I designed a way to reconstruct the original images from the tool’s output for privacy and re-identification research.",
     ],
     tech: ["Python", "InsightFace", "Computer Vision", "CLI"],
