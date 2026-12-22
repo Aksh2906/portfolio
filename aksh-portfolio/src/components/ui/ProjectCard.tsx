@@ -15,9 +15,9 @@ function Diagram({ type }: { type: Project["diagram"] }) {
   if (type === "audio")
     return (
       <div className="audio-diagram" aria-hidden="true">
-        {[0, 1, 2].map((row) => (
+        {[0, 1, 2, 3].map((row) => (
           <div key={row} className="wave">
-            <small>{["mix", "a", "b"][row]}</small>
+            <small>{["mix", "a", "b", "c"][row]}</small>
             {Array.from({ length: 45 }, (_, i) => (
               <i
                 key={i}

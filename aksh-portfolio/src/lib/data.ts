@@ -2,7 +2,7 @@
 export const PERSONAL = {
   name: "Aksh Aggarwal",
   tagline:
-    "I’m studying how tissue images and gene expression data can help predict cancer outcomes.",
+    "I work on predicting RNA activity from pathology slides and molecular data. At MyCollegeRoute, I’m rebuilding the backend for college admissions.",
   email: "akshaggarwal2909@gmail.com",
   github: "https://github.com/Aksh2906",
   linkedin: "https://www.linkedin.com/in/aksh-aggarwal-3b514b212/",
@@ -31,38 +31,39 @@ export interface Project {
 }
 export const PROJECTS: Project[] = [
   {
-    title: "Richard Feynman Digital Twin",
-    category: "LANGUAGE / RETRIEVAL",
-    description: "A conversational digital twin grounded in source material.",
-    whatIDid:
-      "Built hybrid retrieval with semantic search, MMR, and cross-encoder re-ranking. Persistent memory and multi-LLM fallback support the conversation; source grounding helps reduce hallucination.",
-    metric: "2,700+",
-    metricLabel: "source chunks",
-    tech: ["RAG", "LangChain", "Gemini", "ChromaDB"],
-    link: "https://github.com/Aksh2906/Digital-Twin",
-    diagram: "retrieval",
-  },
-  {
-    title: "Speech Separator",
+    title: "Speech Separation",
     category: "AUDIO / DEEP LEARNING",
-    description: "Picking individual voices out of a crowded conversation.",
+    description: "Separating three overlapping voices from a single recording.",
     whatIDid:
-      "Fed STFT features into a Mamba architecture, using a single decoder with speaker tags to separate mixed voices. Trained with OR-PIT loss for the cocktail party problem.",
-    metric: "6.8",
-    metricLabel: "SI-SDR score",
-    tech: ["PyTorch", "SPMamba", "SOT", "STFT"],
+      "I used bidirectional Mamba blocks to track patterns across time and frequency in a spectrogram. The model estimates a complex mask for each speaker, then a shared inverse STFT decoder reconstructs each voice.",
+    metric: "6.8 dB",
+    metricLabel: "SI-SDR on Libri3Mix",
+    tech: ["PyTorch", "SPMamba", "Libri3Mix"],
     link: "https://github.com/Garv-S07/SoundSeparation",
     diagram: "audio",
   },
   {
+    title: "Richard Feynman Digital Twin",
+    category: "LANGUAGE / RETRIEVAL",
+    description:
+      "A conversational assistant that remembers earlier sessions and grounds answers in source passages.",
+    whatIDid:
+      "I combined BM25 keyword search and BGE vector search in ChromaDB, removed duplicates and merged the rankings with reciprocal rank fusion. Llama 3.1 takes over if a Gemini request fails.",
+    metric: "2,700+",
+    metricLabel: "source passages",
+    tech: ["Python", "LangChain", "Gemini", "ChromaDB"],
+    link: "https://github.com/Aksh2906/Digital-Twin",
+    diagram: "retrieval",
+  },
+  {
     title: "Gesture Sense",
     category: "VISION / INTERACTION",
-    description: "Turning hand movements into a real-time interface.",
+    description: "Controlling a desktop with hand gestures.",
     whatIDid:
-      "Used MediaPipe to track hand landmarks and OpenCV to preprocess frames. Trained an ANN on landmark coordinates to classify gestures with 93% accuracy.",
+      "I trained a Keras classifier on 69 features from 3D hand landmarks and finger orientations. To keep the controls steady, I used a vote across the last five predictions above 70% confidence.",
     metric: "93%",
-    metricLabel: "classification accuracy",
-    tech: ["MediaPipe", "OpenCV", "ANN", "Python"],
+    metricLabel: "gesture recognition accuracy",
+    tech: ["TensorFlow", "OpenCV", "MediaPipe", "WebSockets"],
     link: "https://github.com/Aksh2906/desktop-project/tree/main/desktop-project",
     diagram: "gesture",
   },
@@ -79,24 +80,39 @@ export const PROJECTS: Project[] = [
     diagram: "parking",
   },
 ];
-export const CURRENT_ROLE = {
-  role: "Research Intern",
-  company: "Vision and Interpretability Lab",
-  date: "Nov 2026 — Present",
-  points: [
-    "I’m studying how to predict cancer survival when tissue images and gene expression profiles disagree. I’m testing whether an attention model can use uncertainty to decide how much weight to give each source.",
-    "I evaluate the model on data from hospitals left out of training and remove one component at a time to see what each contributes.",
-  ],
-  tech: [
-    "Multimodal learning",
-    "Histopathology",
-    "Attention",
-    "Survival analysis",
-  ],
-};
-export const EXPERIENCE = [
-  CURRENT_ROLE,
+export const CURRENT_ROLES = [
   {
+    role: "Researcher",
+    company: "Vision and Interpretability Lab (VAIL)",
+    shortName: "VAIL",
+    date: "Nov 2026 — Present",
+    points: [
+      "I built a Kalman fusion model that predicts 80 RNA program scores from pathology slides, DNA and methylation data. For each patient, the model updates its predictions using only the available inputs.",
+      "I tested it on 5,204 TCGA patients across 11 cancer types, holding out entire institutions. Median Pearson correlation within cancer types was 9.7% higher than the best baseline and at least 16.4% higher than each of 12 published fusion methods.",
+      "Without retraining, the model outperformed all baselines on 271 CPTAC patients with complete data.",
+    ],
+    tech: [
+      "Multimodal learning",
+      "Kalman filtering",
+      "Computational pathology",
+    ],
+  },
+  {
+    role: "Forward Deployed Engineer",
+    company: "MyCollegeRoute",
+    shortName: "MyCollegeRoute",
+    date: "Nov 2026 — Present",
+    points: [
+      "I’m rebuilding the admissions backend with Next.js and Payload CMS and migrating application data to PostgreSQL.",
+      "I’m developing student authentication and college prediction tools and deploying the platform on Google Cloud.",
+    ],
+    tech: ["Next.js", "Payload CMS", "PostgreSQL", "Google Cloud"],
+  },
+];
+export const EXPERIENCE = [
+  ...CURRENT_ROLES.map((job) => ({ ...job, current: true })),
+  {
+    current: false,
     role: "AI/ML Engineer Intern",
     company: "Reagvis Labs Pvt. Ltd.",
     date: "Jun — Jul 2026",
@@ -113,17 +129,58 @@ export const EXPERIENCE = [
   },
 ];
 export const SKILLS = [
-  { group: "Languages", items: ["Python", "C++", "C"] },
+  { group: "Languages", items: ["Python", "C++", "TypeScript", "C"] },
   {
     group: "Machine learning",
-    items: ["PyTorch", "Deep Learning", "ANN", "CNN", "SPMamba"],
+    items: [
+      "PyTorch",
+      "Deep learning",
+      "Multimodal learning",
+      "Survival analysis",
+      "Model interpretability",
+    ],
   },
   {
-    group: "Language & retrieval",
-    items: ["NLP", "RAG", "LangChain", "Gemini", "ChromaDB"],
+    group: "Computer vision",
+    items: [
+      "OpenCV",
+      "MediaPipe",
+      "YOLO",
+      "InsightFace",
+      "Image segmentation",
+      "Computational pathology",
+    ],
   },
-  { group: "Vision", items: ["OpenCV", "MediaPipe", "YOLO", "InsightFace"] },
-  { group: "Interactive systems", items: ["Game Development", "Unity", "C#"] },
+  {
+    group: "LLMs & agents",
+    items: [
+      "Agent harness engineering",
+      "LLM fine-tuning",
+      "Conversational memory",
+      "Multi-model fallback",
+    ],
+  },
+  {
+    group: "NLP & retrieval",
+    items: [
+      "RAG",
+      "LangChain",
+      "Gemini",
+      "ChromaDB",
+      "Semantic search",
+      "Reranking",
+    ],
+  },
+  {
+    group: "Web, data & cloud",
+    items: [
+      "Next.js",
+      "Payload CMS",
+      "PostgreSQL",
+      "Docker",
+      "Google Cloud (GCP)",
+    ],
+  },
 ];
 export const CERTIFICATIONS = [
   {

@@ -23,7 +23,7 @@ npm run build
 
 `src/lib/data.ts` holds personal links, selected projects, experience, skills, education, awards, and memberships. The introduction is in `HeroSection.tsx` and `AboutSection.tsx`.
 
-`public/resume.pdf` is the résumé served by every website résumé link. Replace it when the résumé changes, and keep the root source copy (`Aksh Aggarwal resume.pdf`) in sync. Update `CURRENT_ROLE` in `src/lib/data.ts` to change the role shown on the homepage, in the experience section, in search previews and in the terminal.
+`public/resume.pdf` is the résumé served by every website résumé link. Replace it when the résumé changes, and keep the root source copy (`Aksh Aggarwal resume.pdf`) in sync. Update `CURRENT_ROLES` in `src/lib/data.ts` to change the roles shown on the homepage, in the experience section, and in the terminal.
 
 ## Vercel
 

@@ -35,7 +35,7 @@ export default function AchievementsSection() {
           JEE Advanced <strong>AIR 7,581</strong>
         </span>
         <span>
-          JEE Mains <strong>AIR 6,762</strong>
+          JEE Main <strong>AIR 6,762</strong>
         </span>
       </div>
       <div className="community">

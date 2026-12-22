@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { CURRENT_ROLE } from "@/lib/data";
 import "./globals.css";
-const description = `Aksh Aggarwal is a ${CURRENT_ROLE.role} at the ${CURRENT_ROLE.company} and a Computer Engineering student at DTU. Explore his research and projects.`;
+const description =
+  "Aksh Aggarwal studies Computer Engineering at DTU, researches multimodal learning at VAIL and works as a Forward Deployed Engineer at MyCollegeRoute.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://aksh-aggarwal.vercel.app"),
   icons: { icon: "/icon.svg" },

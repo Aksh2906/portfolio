@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useRef, useState } from "react";
-import { CURRENT_ROLE, NAV_ITEMS, PERSONAL, PROJECTS } from "@/lib/data";
+import { CURRENT_ROLES, NAV_ITEMS, PERSONAL, PROJECTS } from "@/lib/data";
 type Entry = {
   command: string;
   output: string;
@@ -40,7 +40,7 @@ export default function Terminal() {
       entry.output =
         "whoami · projects · experience · skills · education · contact · resume · github · clear\nNavigate with: cd projects (or any section). ↑ / ↓ for command history.";
     else if (normalized === "whoami" || normalized === "neofetch")
-      entry.output = `${PERSONAL.name} — Computer Engineering, DTU ’29.\n${CURRENT_ROLE.role} @ ${CURRENT_ROLE.company}\n${PERSONAL.tagline}`;
+      entry.output = `${PERSONAL.name} — Computer Engineering, DTU ’29.\n${CURRENT_ROLES.map((job) => job.role + " @ " + job.shortName).join("\n")}\n${PERSONAL.tagline}`;
     else if (normalized === "ls" || normalized === "ls -la")
       entry.output = NAV_ITEMS.map((item) => item.file).join("   ");
     else if (["resume", "open resume", "open resume.pdf"].includes(normalized))

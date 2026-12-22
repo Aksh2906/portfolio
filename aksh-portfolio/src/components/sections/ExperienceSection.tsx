@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CURRENT_ROLE, EXPERIENCE } from "@/lib/data";
+import { EXPERIENCE } from "@/lib/data";
 import SectionHeading from "@/components/ui/SectionHeading";
 export default function ExperienceSection() {
   return (
@@ -12,11 +12,7 @@ export default function ExperienceSection() {
       {EXPERIENCE.map((job) => (
         <article className="experience-row" key={job.company}>
           <div className="experience-date">
-            <span
-              className={
-                job === CURRENT_ROLE ? "status-dot" : "status-dot past"
-              }
-            />
+            <span className={job.current ? "status-dot" : "status-dot past"} />
             {job.date}
           </div>
           <div>
